@@ -1,0 +1,12 @@
+# Swift / SwiftPM
+.build/
+.swiftpm/
+*.o
+*.swiftmodule
+
+# macOS
+.DS_Store
+
+# Editores
+.vscode/
+.idea/
