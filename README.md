@@ -1,5 +1,11 @@
 <div align="center">
 
+Este repositorio es el **código complementario** del libro, disponible en Amazon:
+
+🇺🇸 [Amazon.com (EE. UU.)](https://www.amazon.com/dp/B0H7C1D3NT) · 🇪🇸 [Amazon.es (España)](https://www.amazon.es/dp/B0H7C1D3NT)
+
+---
+
 # 🧠 Cómo funciona un LLM — Ejemplos de código
 
 ### De cero a tu propio Transformer
