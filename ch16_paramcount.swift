@@ -14,7 +14,7 @@ let nEmbd = 128
 let nHead = 4
 let nLayer = 4
 let blockSize = 64
-let vocabSize = 65          // aproximadamente tantos caracteres únicos en la muestra de Shakespeare
+let vocabSize = 60          // caracteres distintos en el fragmento de Shakespeare incluido
 let mlpHidden = 4 * nEmbd   // la expansión clásica ×4 de la FFN
 
 // Capa lineal: inDim*outDim pesos + (opcionalmente) outDim sesgos.

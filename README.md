@@ -29,10 +29,11 @@ hasta la atención, el muestreo y la cuantización.
 Todos los comentarios están **en español**. La idea es que puedas leer el código como
 si fuera parte del texto del libro: cada bloque está explicado paso a paso.
 
-> 💡 Estos ejemplos son los pequeños fragmentos «de ilustración» (Nivel 1). No necesitan
-> ni MLX ni tarjeta gráfica: se ejecutan en cualquier sitio donde haya un compilador de
-> Swift (macOS, Linux o Windows). El **modelo mini-GPT completo** y el proyecto **RAG**
-> viven en el repositorio [swift-language-models](https://github.com/asaptf/swift-language-models).
+> 💡 Estos ejemplos son los pequeños fragmentos «de ilustración» (Nivel 1). Puedes ejecutarlos
+> sin MLX ni tarjeta gráfica en macOS, Linux y Windows. La excepción es
+> `ch18_gpu.swift`, que usa bibliotecas de macOS y necesita una GPU compatible
+> con Metal para las pruebas de rendimiento. El **modelo mini-GPT completo**
+> y el proyecto **RAG** viven en el repositorio [swift-language-models](https://github.com/asaptf/swift-language-models).
 
 ---
 
@@ -54,7 +55,7 @@ swift --version             # comprobación: debe imprimirse la versión de Swif
 ```bash
 swift ch05_softmax_loss.swift
 swift ch08_attention.swift
-swift ch20_bm25.swift
+swift ch23_bm25.swift
 ```
 
 > 🧪 **Comprueba la instalación:** guarda `print("¡Hola, LLM!")` en `hello.swift` y
@@ -66,7 +67,11 @@ swift ch20_bm25.swift
 
 En la carpeta [`python/`](python/) están los mismos ejemplos en Python 3 puro, sin
 paquetes externos. Su salida coincide carácter por carácter con la de las versiones en
-Swift, así que el texto del libro vale para ambas.
+Swift, así que el texto del libro vale para ambas. La excepción es `ch18_gpu`,
+que mide la velocidad de tu equipo. Swift usa Accelerate y Metal. En Python,
+NumPy y MLX son opcionales. Si ejecutas el ejemplo sin ellos, mide los bucles
+y la velocidad de la memoria en la CPU. Las pruebas y sus resultados dependen
+de la versión y del equipo.
 
 ```bash
 python3 python/ch05_softmax_loss.py
@@ -76,27 +81,38 @@ python3 python/ch05_softmax_loss.py
 
 ## 📚 Índice de ejemplos
 
-| Archivo | Capítulo | De qué trata |
-|---------|----------|--------------|
-| [`ch03_tokenize.swift`](ch03_tokenize.swift) | 3 | Tokenización desde cero: texto ↔ lista de números |
-| [`ch04_similarity.swift`](ch04_similarity.swift) | 4 | Vectores y embeddings: similitud por coseno |
-| [`ch05_softmax_loss.swift`](ch05_softmax_loss.swift) | 5 | Softmax y la función de pérdida (cross-entropy) |
-| [`ch06_forward.swift`](ch06_forward.swift) | 6 | Paso hacia delante de una red neuronal |
-| [`ch07_gradient_descent.swift`](ch07_gradient_descent.swift) | 7 | Descenso de gradiente |
-| [`ch08_attention.swift`](ch08_attention.swift) | 8 | El mecanismo de atención |
-| [`ch09_ffn.swift`](ch09_ffn.swift) | 9 | Atención multicabeza y feed-forward |
-| [`ch10_positional.swift`](ch10_positional.swift) | 10 | Codificación posicional |
-| [`ch11_block.swift`](ch11_block.swift) | 11 | El bloque Transformer completo |
-| [`ch12_training_pairs.swift`](ch12_training_pairs.swift) | 12 | Pares de entrenamiento del preentrenamiento |
-| [`ch13_chat_template.swift`](ch13_chat_template.swift) | 13 | Plantillas de chat (instruction tuning) |
-| [`ch14_scaling.swift`](ch14_scaling.swift) | 14 | Leyes de escalado |
-| [`ch15_corpus_demo.swift`](ch15_corpus_demo.swift) | 15 | Preparación del corpus y el tokenizador |
-| [`ch16_paramcount.swift`](ch16_paramcount.swift) | 16 | Cuenta de parámetros del modelo |
-| [`ch17_generate.swift`](ch17_generate.swift) | 17 | Generación de texto |
-| [`ch18_sampling.swift`](ch18_sampling.swift) | 18 | Inferencia y muestreo (temperature, top-k) |
-| [`ch19_fewshot.swift`](ch19_fewshot.swift) | 19 | Ingeniería de prompts: few-shot |
-| [`ch20_bm25.swift`](ch20_bm25.swift) | 20 | Búsqueda BM25 para RAG |
-| [`ch22_quantization.swift`](ch22_quantization.swift) | 22 | Cuantización de modelos |
+Los ejemplos de la primera edición conservan sus nombres de archivo para que los
+enlaces sigan funcionando. A partir del capítulo 18, la numeración cambia entre
+ediciones. La tabla indica en qué capítulo aparece cada ejemplo.
+
+| Archivo | Capítulo (2.ª ed.) | Capítulo (1.ª ed.) | De qué trata |
+|---|---|---|---|
+| [`ch03_tokenize.swift`](ch03_tokenize.swift) | 3 | 3 | Tokenización desde cero: del texto a una lista de números y viceversa |
+| [`ch04_similarity.swift`](ch04_similarity.swift) | 4 | 4 | Similitud por coseno entre embeddings |
+| [`ch05_softmax_loss.swift`](ch05_softmax_loss.swift) | 5 | 5 | Softmax, entropía cruzada y perplejidad |
+| [`ch06_forward.swift`](ch06_forward.swift) | 6 | 6 | Pasada hacia delante de una red neuronal diminuta |
+| [`ch07_gradient_descent.swift`](ch07_gradient_descent.swift) | 7 | 7 | Descenso de gradiente paso a paso |
+| [`ch08_attention.swift`](ch08_attention.swift) | 8 | 8 | Autoatención con máscara causal |
+| [`ch09_ffn.swift`](ch09_ffn.swift) | 9 | 9 | Red feed-forward (FFN) del Transformer |
+| [`ch10_positional.swift`](ch10_positional.swift) | 10 | 10 | Codificación posicional sinusoidal |
+| [`ch11_block.swift`](ch11_block.swift) | 11 | 11 | Bloque Transformer completo con pre-LN y conexiones residuales |
+| [`ch12_training_pairs.swift`](ch12_training_pairs.swift) | 12 | 12 | Preentrenamiento: las etiquetas salen del propio texto |
+| [`ch13_chat_template.swift`](ch13_chat_template.swift) | 13 | 13 | Plantilla de chat |
+| [`ch14_scaling.swift`](ch14_scaling.swift) | 14 | 14 | Leyes de escalado y regla de Chinchilla |
+| [`ch15_corpus_demo.swift`](ch15_corpus_demo.swift) | 15 | 15 | Datos y tokenizador del mini-GPT |
+| [`ch16_paramcount.swift`](ch16_paramcount.swift) | 16 | 16 | Recuento de parámetros del mini-GPT |
+| [`ch17_generate.swift`](ch17_generate.swift) | 17 | 17 | Generación autorregresiva |
+| [`ch18_gpu.swift`](ch18_gpu.swift) | 18 | — | Producto de matrices en CPU y GPU y ancho de banda de memoria |
+| [`ch19_deepseek.swift`](ch19_deepseek.swift) | 19 | — | Parámetros, memoria y caché KV de DeepSeek-V3 a partir de su configuración |
+| [`ch18_sampling.swift`](ch18_sampling.swift) | 20 | 18 | Muestreo con temperatura, top-k y top-p |
+| [`ch20_watermark.swift`](ch20_watermark.swift) | 20 | — | Marca de agua en la selección de tokens y su detector |
+| [`ch19_fewshot.swift`](ch19_fewshot.swift) | 21 | 19 | Cómo construir un prompt few-shot |
+| [`ch22_voting.swift`](ch22_voting.swift) | 22 | — | Votación por mayoría y límites del aprendizaje por recompensas |
+| [`ch23_bm25.swift`](ch23_bm25.swift) | 23 | — | Búsqueda BM25: coincidencias literales y sinónimos que se le escapan |
+| [`ch24_agent.swift`](ch24_agent.swift) | 24 | — | Un agente con un modelo simulado, dos herramientas y límites de seguridad |
+| [`ch26_hybrid.swift`](ch26_hybrid.swift) | 26 | — | Coste de un contexto largo: caché KV y modelos híbridos |
+| [`ch20_bm25.swift`](ch20_bm25.swift) | — | 20 | Búsqueda BM25 en RAG |
+| [`ch22_quantization.swift`](ch22_quantization.swift) | — | 22 | Cuantización: memoria de los pesos con distintas precisiones |
 
 ---
 
@@ -109,6 +125,6 @@ python3 python/ch05_softmax_loss.py
 
 <div align="center">
 
-*Edición 1.0 · Ejemplos en **Swift** puro · Comentarios en español.*
+*Edición 2.0 · Ejemplos en **Swift** y **Python** · Comentarios en español.*
 
 </div>

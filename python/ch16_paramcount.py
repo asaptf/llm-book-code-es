@@ -12,7 +12,7 @@ n_embd = 128
 n_head = 4
 n_layer = 4
 block_size = 64
-vocab_size = 65            # aproximadamente tantos caracteres únicos en la muestra de Shakespeare
+vocab_size = 60            # caracteres distintos en el fragmento de Shakespeare incluido
 mlp_hidden = 4 * n_embd    # la expansión clásica ×4 de la FFN
 
 
