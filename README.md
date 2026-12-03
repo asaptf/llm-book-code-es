@@ -62,6 +62,18 @@ swift ch20_bm25.swift
 
 ---
 
+## 🐍 Versiones en Python
+
+En la carpeta [`python/`](python/) están los mismos ejemplos en Python 3 puro, sin
+paquetes externos. Su salida coincide carácter por carácter con la de las versiones en
+Swift, así que el texto del libro vale para ambas.
+
+```bash
+python3 python/ch05_softmax_loss.py
+```
+
+---
+
 ## 📚 Índice de ejemplos
 
 | Archivo | Capítulo | De qué trata |
