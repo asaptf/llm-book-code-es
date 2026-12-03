@@ -1,27 +1,19 @@
-<div align="center">
+<p align="center"><img src="images/cover.png" width="280" alt="Portada de Cómo funciona un LLM, edición 2.0"></p>
 
-Este repositorio es el **código complementario** del libro, disponible en Amazon:
+<h1 align="center">Cómo funciona un LLM</h1>
 
-🇺🇸 [Amazon.com (EE. UU.)](https://www.amazon.com/dp/B0H7C1D3NT) · 🇪🇸 [Amazon.es (España)](https://www.amazon.es/dp/B0H7C1D3NT)
+<p align="center"><b>Código del libro</b> de Andrey Sapunov · Edición 2.0</p>
 
----
+<p align="center"><a href="https://github.com/asaptf/llm-book-code-ru">Русский</a> · <a href="https://github.com/asaptf/llm-book-code-en">English</a> · <b>Español</b></p>
 
-# 🧠 Cómo funciona un LLM — Ejemplos de código
-
-### De cero a tu propio Transformer
-
-*Código complementario del libro · comentarios en español*
-
-#### Andrey Sapunov
-
-</div>
+<p align="center"><a href="https://www.amazon.es/dp/B0H7C1D3NT"><b>Amazon.es</b></a> · <a href="https://www.amazon.com/dp/B0H7C1D3NT"><b>Amazon.com</b></a></p>
 
 ---
 
 ## 📖 Sobre este repositorio
 
 Este repositorio contiene los **ejemplos de código** del libro *«Cómo funciona un LLM:
-de cero a tu propio Transformer»* (edición en español). Cada archivo es un programa
+del token a los modelos que razonan y los agentes»* (edición en español). Cada archivo es un programa
 **autosuficiente en Swift puro**, sin dependencias externas, que ilustra una idea
 concreta de los grandes modelos de lenguaje: desde la tokenización y los embeddings
 hasta la atención, el muestreo y la cuantización.
